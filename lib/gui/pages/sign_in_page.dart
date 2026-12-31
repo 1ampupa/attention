@@ -1,10 +1,11 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/enums/gender.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
 import 'package:attention/core/user/user.dart';
 import 'package:attention/core/user/user_storage.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SignInPage extends ConsumerStatefulWidget {
   const SignInPage({super.key});

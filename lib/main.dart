@@ -1,13 +1,13 @@
-import 'package:attention/gui/pages/debug_activity_chooser_page.dart';
-import 'package:attention/gui/pages/in_session_page.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:attention/core/app_state_data/app_state_data.dart';
 import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
 
+import 'package:attention/gui/pages/activity_chooser_page.dart';
+import 'package:attention/gui/pages/in_session_page.dart';
 import 'package:attention/gui/pages/home_page.dart';
 import 'package:attention/gui/pages/sign_in_page.dart';
 
@@ -88,7 +88,7 @@ class _AttentionAppState extends ConsumerState<AttentionApp> {
         AppState.home => HomePage(),
         AppState.welcome => SignInPage(),
         AppState.createUser => SignInPage(),
-        AppState.selectActivity => DebugActivityChooserPage(),
+        AppState.selectActivity => ActivityChooserPage(),
         AppState.inSession => InSessionPage(),
       },
     );

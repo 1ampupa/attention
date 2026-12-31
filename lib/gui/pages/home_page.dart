@@ -1,7 +1,7 @@
-import 'package:attention/core/enums/app_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
 
 class HomePage extends ConsumerWidget {
@@ -109,9 +109,7 @@ class HomePage extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {
-                        ref.read(appStateDataProvider.notifier).setState(AppState.selectActivity);
-                      },
+                      onPressed: null,
                       style: ElevatedButton.styleFrom(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadiusGeometry.circular(20),
@@ -136,7 +134,9 @@ class HomePage extends ConsumerWidget {
                   ),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: null,
+                      onPressed: () {
+                        ref.read(appStateDataProvider.notifier).setState(AppState.selectActivity);
+                      },
                       style: ElevatedButton.styleFrom(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadiusGeometry.circular(20),
@@ -146,9 +146,9 @@ class HomePage extends ConsumerWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("PRACTICE"),
+                          Text("PRACTISE"),
                           Text(
-                            "Train your attention span at anytime from anywhere without messing with your AS (Attention Score).\nEstimated time: 3 - 5 minutes",
+                            "Train an individual attention skill at anytime from anywhere without affecting your AS (Attention Score).\nEstimated time: 3 - 5 minutes",
                             style: TextStyle(
                               fontFamily: "IBM Plex Sans Thai",
                               fontSize: 16,

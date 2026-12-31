@@ -1,11 +1,12 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
 import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class DebugActivityChooserPage extends ConsumerWidget {
-  const DebugActivityChooserPage({super.key});
+class ActivityChooserPage extends ConsumerWidget {
+  const ActivityChooserPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,9 +27,10 @@ class DebugActivityChooserPage extends ConsumerWidget {
                   },
                   child: Text("<"),
                 ),
-                Text("DEBUG: Choose an activity"),
+                Text("Practise mode"),
               ],
             ),
+            Text("Choose an activity.", style: TextStyle(fontSize: 20)),
             ElevatedButton(
               onPressed: null,
               style: ElevatedButton.styleFrom(
@@ -56,14 +58,11 @@ class DebugActivityChooserPage extends ConsumerWidget {
             ElevatedButton(
               onPressed: () async {
                 final activity = ActivityStroopTest();
-                ref.read(appStateDataProvider.notifier).setSession([
-                  activity
-                ]);
+                ref.read(appStateDataProvider.notifier).setSession([activity]);
                 ref
                     .read(appStateDataProvider.notifier)
                     .setState(AppState.inSession);
                 activity.prepare();
-                await activity.start();
               },
               style: ElevatedButton.styleFrom(
                 fixedSize: Size(500, 50),

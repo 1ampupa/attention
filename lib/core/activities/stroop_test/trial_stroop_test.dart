@@ -1,6 +1,6 @@
 import 'package:attention/core/activities/trial.dart';
 import 'package:attention/core/activities/trial_response.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrialStroopTest extends Trial<Color> {
   final Color wordColor;

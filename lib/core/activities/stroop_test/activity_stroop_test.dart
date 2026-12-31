@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:attention/core/activities/activity.dart';
 import 'package:attention/core/activities/activity_result.dart';
@@ -11,7 +11,7 @@ import 'package:attention/core/activities/trial_response.dart';
 import 'package:attention/core/activities/stroop_test/trial_stroop_test.dart';
 import 'package:attention/core/activities/stroop_test/activity_result_stroop_test.dart';
 
-enum ActivityStateStroopTest { prepare, countdown, ingame }
+enum ActivityStateStroopTest { tutorial, prepare, countdown, ingame }
 
 class ActivityStroopTest extends Activity {
   @override
@@ -60,7 +60,7 @@ class ActivityStroopTest extends Activity {
   int currentTrial = 0;
   int currentTrialIndex = 0;
 
-  ActivityStateStroopTest state = ActivityStateStroopTest.prepare;
+  ActivityStateStroopTest state = ActivityStateStroopTest.tutorial;
   bool _completed = false;
 
   List<List<Color>> colorSets = [];
@@ -81,6 +81,14 @@ class ActivityStroopTest extends Activity {
       colorSets.add(_generateColorsSet(colorCount));
     }
     _generateTrials();
+  }
+
+  TrialStroopTest generateTutorialExample() {
+    List<Color> colorsSet = _generateColorsSet(4);
+    return TrialStroopTest(
+      wordColor: colorsSet[random.nextInt(colorSets.length)],
+      displayColor: colorsSet[random.nextInt(colorSets.length)],
+    );
   }
 
   void _generateTrials() {

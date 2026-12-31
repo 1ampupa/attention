@@ -1,11 +1,14 @@
-import 'package:attention/core/activities/stroop_test/activity_result_stroop_test.dart';
-import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
+import 'package:attention/core/activities/stroop_test/activity_result_stroop_test.dart';
+import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
+import 'package:attention/core/activities/stroop_test/trial_stroop_test.dart';
+
 import 'package:attention/gui/pages/countdown_page.dart';
 import 'package:attention/gui/widgets/reaction_time_chart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ActivityStroopTestPage extends ConsumerStatefulWidget {
   const ActivityStroopTestPage({super.key});
@@ -17,12 +20,18 @@ class ActivityStroopTestPage extends ConsumerStatefulWidget {
 
 class _ActivityStroopTestPageState
     extends ConsumerState<ActivityStroopTestPage> {
+  int currentTutorialPage = 1;
+  final tutorialMaxPage = 3;
+
   @override
   Widget build(BuildContext context) {
     final activity =
         ref.read(appStateDataProvider).session?.currentActivity
             as ActivityStroopTest;
-    if (activity.state == ActivityStateStroopTest.prepare) {
+
+    if (activity.state == ActivityStateStroopTest.tutorial) {
+      return tutorialPage(activity, currentTutorialPage);
+    } else if (activity.state == ActivityStateStroopTest.prepare) {
       return preparePage(activity);
     } else if (activity.state == ActivityStateStroopTest.countdown) {
       return CountdownPage(
@@ -39,14 +48,142 @@ class _ActivityStroopTestPageState
     }
   }
 
+  Column tutorialPage(ActivityStroopTest activity, int page) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      spacing: 20,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          spacing: 15,
+          children: [
+            Text(
+              "TUTORIAL",
+              style: TextStyle(fontFamily: "Anton", fontSize: 40),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text("Stroop Test", style: TextStyle(fontSize: 20)),
+                Text(
+                  "Page $page of $tutorialMaxPage",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ],
+            ),
+          ],
+        ),
+        if (page == 1) _tutorialPage1(),
+        if (page == 2) _tutorialPage2(activity),
+        if (page == 3) _tutorialPage3(),
+        ElevatedButton(
+          onPressed: () {
+            setState(() {
+              if (page != tutorialMaxPage) {
+                currentTutorialPage++;
+              } else {
+                activity.state = ActivityStateStroopTest.prepare;
+                currentTutorialPage = 1;
+              }
+            });
+          },
+          style: ElevatedButton.styleFrom(
+            fixedSize: Size(300, 50),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            foregroundColor: Theme.of(context).colorScheme.secondary,
+          ),
+          child: Text(
+            page == tutorialMaxPage ? "CONTINUE" : "NEXT",
+            style: TextStyle(fontFamily: "Anton", fontSize: 30),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Column _tutorialPage1() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 20,
+      children: [
+        Text(
+          "Stroop Test is designed to evaluate your Selective attention skill that means you can focus on certain information while discarding irreverent one.",
+          style: TextStyle(fontSize: 16),
+        ),
+        Text(
+          "In this test, you have distinguish the colour you read and actually see on the screen.",
+          style: TextStyle(fontSize: 16),
+        ),
+      ],
+    );
+  }
+
+  Column _tutorialPage2(ActivityStroopTest activity) {
+    TrialStroopTest exampleTrial = activity.generateTutorialExample();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: 20,
+      children: [
+        Text("For example", style: TextStyle(fontSize: 20)),
+        Container(
+          constraints: BoxConstraints.tight(Size(300, 150)),
+          child: Center(
+            child: Text(
+              "${activity.colorsName[exampleTrial.wordColor]}",
+              style: TextStyle(
+                color: exampleTrial.displayColor,
+                fontFamily: "Anton",
+                fontSize: 60,
+              ),
+            ),
+          ),
+        ),
+        Text(
+          "For this example, you have to answer\n${activity.colorsName[exampleTrial.displayColor]} in order to get a point.",
+          style: TextStyle(fontSize: 20),
+        ),
+        ElevatedButton(
+          onPressed: () {
+            setState(() {
+              exampleTrial = activity.generateTutorialExample();
+            });
+          },
+          style: ElevatedButton.styleFrom(
+            fixedSize: Size(300, 50),
+            backgroundColor: Theme.of(context).colorScheme.secondary,
+            foregroundColor: Theme.of(context).colorScheme.tertiary,
+          ),
+          child: Text("New example", style: TextStyle(fontSize: 24)),
+        ),
+      ],
+    );
+  }
+
+  Column _tutorialPage3() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 20,
+      children: [
+        Text(
+          "In this test. It will record your accuracy, and reaction time to calculate the socre.",
+          style: TextStyle(fontSize: 16),
+        ),
+        Text(
+          "Do your best and good luck.",
+          style: TextStyle(fontSize: 16),
+        ),
+      ],
+    );
+  }
+
   Column preparePage(ActivityStroopTest activity) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       spacing: 20,
       children: [
         Column(
-          spacing: 20,
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 20,
           children: [
             Row(
               spacing: 15,
@@ -63,6 +200,7 @@ class _ActivityStroopTestPageState
             ),
             Text(
               "Remember these set of buttons.\nThis ensure more accurate result of the test.",
+              style: TextStyle(fontSize: 16),
             ),
           ],
         ),
@@ -88,21 +226,42 @@ class _ActivityStroopTestPageState
           ),
         ),
         Text("Once you're ready, press START"),
-        ElevatedButton(
-          onPressed: () {
-            setState(() {
-              activity.state = ActivityStateStroopTest.countdown;
-            });
-          },
-          style: ElevatedButton.styleFrom(
-            fixedSize: Size(300, 50),
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            foregroundColor: Theme.of(context).colorScheme.secondary,
-          ),
-          child: Text(
-            "START",
-            style: TextStyle(fontFamily: "Anton", fontSize: 30),
-          ),
+        Column(
+          spacing: 10,
+          children: [
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  activity.state = ActivityStateStroopTest.tutorial;
+                });
+              },
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(300, 50),
+                backgroundColor: Theme.of(context).colorScheme.secondary,
+                foregroundColor: Theme.of(context).colorScheme.tertiary,
+              ),
+              child: Text(
+                "TUTORIAL",
+                style: TextStyle(fontFamily: "Anton", fontSize: 30),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  activity.state = ActivityStateStroopTest.countdown;
+                });
+              },
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(300, 50),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Theme.of(context).colorScheme.secondary,
+              ),
+              child: Text(
+                "START",
+                style: TextStyle(fontFamily: "Anton", fontSize: 30),
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -158,7 +317,7 @@ class _ActivityStroopTestPageState
     );
   }
 
-  // TODO Stroop Test Result Page
+  // Stroop Test Result Page
   Column resultPage(ActivityStroopTest activity) {
     final ActivityResultStroopTest? result = activity.result;
     if (result == null) {
@@ -187,11 +346,6 @@ class _ActivityStroopTestPageState
                 ),
               ],
             ),
-            // for (var trial in activity.trials)
-            //   Builder(builder: (context) {
-            //     debugPrint("${trial.response!.reactionTime!.inMilliseconds}");
-            //     return Text("${trial.response!.reactionTime!.inMilliseconds}");
-            //   },),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -206,16 +360,18 @@ class _ActivityStroopTestPageState
                 Text("${rtConsistencyAdjusted.toStringAsPrecision(4)}%"),
               ],
             ),
-            ReactionTimeChart(reactionTimes: reactionTimeData)
+            ReactionTimeChart(reactionTimes: reactionTimeData),
           ],
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [           
+          children: [
             ElevatedButton(
               onPressed: () {
                 setState(() {
-                  ref.read(appStateDataProvider.notifier).setState(AppState.home);
+                  ref
+                      .read(appStateDataProvider.notifier)
+                      .setState(AppState.home);
                 });
               },
               style: ElevatedButton.styleFrom(
@@ -229,7 +385,7 @@ class _ActivityStroopTestPageState
               ),
             ),
           ],
-        ),        
+        ),
       ],
     );
   }

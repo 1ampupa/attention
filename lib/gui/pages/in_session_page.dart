@@ -1,9 +1,11 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
 import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
+
 import 'package:attention/gui/pages/activities/stroop_test/activity_stroop_test_page.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class InSessionPage extends ConsumerWidget {
   const InSessionPage({super.key});
