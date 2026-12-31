@@ -11,7 +11,7 @@ import 'package:attention/core/activities/trial_response.dart';
 import 'package:attention/core/activities/stroop_test/trial_stroop_test.dart';
 import 'package:attention/core/activities/stroop_test/activity_result_stroop_test.dart';
 
-enum ActivityStateStroopTest { tutorial, prepare, countdown, ingame }
+enum ActivityStateStroopTest { tutorial, prepare, countdown, ingame, completed }
 
 class ActivityStroopTest extends Activity {
   @override
@@ -24,7 +24,7 @@ class ActivityStroopTest extends Activity {
   int get setCount => 3;
 
   @override
-  int get trialPerSet => 20;
+  int get trialPerSet => 5;
 
   @override
   Duration? get durationPerTrial => null;
@@ -33,6 +33,8 @@ class ActivityStroopTest extends Activity {
   ActivityResultStroopTest? get result => evaluate(trials);
 
   // Stroop Test Variables
+
+  VoidCallback? onTrialChanged;
 
   final Random random;
 
@@ -116,7 +118,6 @@ class ActivityStroopTest extends Activity {
     currentTrialIndex = 0;
     for (int s = 0; s < setCount; s++) {
       currentSet = s;
-      state = ActivityStateStroopTest.prepare;
       await _runSet(s);
     }
     _completed = true;
@@ -135,6 +136,7 @@ class ActivityStroopTest extends Activity {
     final trial = trials[index];
 
     currentTrialIndex = index;
+    onTrialChanged?.call();
 
     // Get user input
     TrialResponse<Color> response = await _getUserInput();
@@ -207,7 +209,7 @@ class ActivityStroopTest extends Activity {
     }
 
     rtStandardDeviation = sqrt(rtVariance / trials.length);
-    rtCoefficientOfVariation = rtStandardDeviation / averageReactionTime;
+    rtCoefficientOfVariation = (rtStandardDeviation / averageReactionTime) * 100;
 
     rtConsistency = rtCoefficientOfVariation;
 

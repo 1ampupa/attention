@@ -10,10 +10,12 @@ class AppStateDataProvider extends Notifier<AppStateData> {
   @override
   AppStateData build() => AppStateData();
 
-  Future<void> initialize() async {
+  Future<void> initialise() async {
     final user = await UserStorage.load();
 
+
     state = state.copyWith(
+      initialised: true,
       user: user,
       state: user == null ? AppState.welcome : AppState.home,
     );

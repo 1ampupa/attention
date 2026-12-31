@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,6 +23,7 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final appStateData = ref.read(appStateDataProvider);
     return Scaffold(
       body: SafeArea(
         minimum: EdgeInsets.all(30),
@@ -61,7 +63,7 @@ class HomePage extends ConsumerWidget {
                       ],
                     ),
                     Text(
-                      "$greetMessage, ${ref.read(appStateDataProvider).user?.profile.displayName}.",
+                      "$greetMessage, ${appStateData.user?.profile.displayName}.",
                       style: TextStyle(fontSize: 20),
                     ),
                   ],
@@ -87,11 +89,7 @@ class HomePage extends ConsumerWidget {
                       spacing: 20,
                       children: [
                         Text(
-                          ref
-                                  .read(appStateDataProvider)
-                                  .user
-                                  ?.metrics
-                                  .currentASScore
+                          appStateData.user?.metrics.currentASScore
                                   .toString() ??
                               "???",
                           style: TextStyle(fontSize: 35, fontFamily: "Anton"),
@@ -135,7 +133,10 @@ class HomePage extends ConsumerWidget {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        ref.read(appStateDataProvider.notifier).setState(AppState.selectActivity);
+                        ref
+                            .read(appStateDataProvider.notifier)
+                            .setState(AppState.selectActivity);
+                        context.push('/practise');
                       },
                       style: ElevatedButton.styleFrom(
                         shape: RoundedRectangleBorder(

@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,14 +8,14 @@ import 'package:attention/core/providers/app_state_data_provider.dart';
 import 'package:attention/core/user/user.dart';
 import 'package:attention/core/user/user_storage.dart';
 
-class SignInPage extends ConsumerStatefulWidget {
-  const SignInPage({super.key});
+class RegisterPage extends ConsumerStatefulWidget {
+  const RegisterPage({super.key});
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _SignInPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _RegisterPageState();
 }
 
-class _SignInPageState extends ConsumerState<SignInPage> {
+class _RegisterPageState extends ConsumerState<RegisterPage> {
   int _currentStep = 1;
   final int _maxStep = 5;
 
@@ -80,37 +81,28 @@ class _SignInPageState extends ConsumerState<SignInPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Row(
+          spacing: 16,
+          children: [
+            const Text("Register"),
+            Expanded(
+              child: LinearProgressIndicator(
+                value: _currentStep / _maxStep,
+                minHeight: 16,
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            Text("$_currentStep / $_maxStep", style: TextStyle(fontSize: 16)),
+          ],
+        ),
+      ),
       body: SafeArea(
         minimum: EdgeInsets.all(30),
         child: Column(
           spacing: 10,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              spacing: 10,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                ElevatedButton(
-                  onPressed: _currentStep != _maxStep
-                      ? () {
-                          if (_currentStep > 1) {
-                            setState(() {
-                              _currentStep--;
-                            });
-                          }
-                        }
-                      : null,
-                  child: Text("<"),
-                ),
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: _currentStep / _maxStep,
-                    minHeight: 20,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-              ],
-            ),
             switch (_currentStep) {
               1 => _step1(),
               2 => _step2(),
@@ -119,42 +111,73 @@ class _SignInPageState extends ConsumerState<SignInPage> {
               5 => _step5(),
               _ => throw StateError,
             },
-            ElevatedButton(
-              onPressed: _continueButtonEnabled
-                  ? () {
-                      if (_currentStep == _maxStep) {
-                        ref
-                            .read(appStateDataProvider.notifier)
-                            .setState(AppState.home);
-                      } else if (_currentStep == _maxStep - 1) {
-                        User user = User(
-                          firstName: _firstNameController.text,
-                          lastName: _lastNameController.text,
-                          displayName: _displayNameController.text,
-                          gender: _selectedGender,
-                          dateOfBirth: _dateOfBirth,
-                        );
-                        ref.read(appStateDataProvider.notifier).setUser(user);
-                        setState(() {
-                          _currentStep++;
-                        });
-                        UserStorage.save(user);
-                      } else {
-                        setState(() {
-                          _currentStep++;
-                        });
-                      }
-                    }
-                  : null,
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(150, 50),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                foregroundColor: Theme.of(context).colorScheme.secondary,
-              ),
-              child: Text(
-                _currentStep != _maxStep ? "Continue" : "Finish",
-                style: TextStyle(fontSize: 20),
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _currentStep > 1
+                        ? () {
+                            setState(() {
+                              _currentStep--;
+                            });
+                          }
+                        : null,
+                    style: OutlinedButton.styleFrom(
+                      fixedSize: const Size.fromHeight(50),
+                    ),
+                    child: const Text("Back", style: TextStyle(fontSize: 18)),
+                  ),
+                ),
+
+                const SizedBox(width: 12),
+
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _continueButtonEnabled
+                        ? () async {
+                            if (_currentStep == _maxStep) {
+                              final user = User(
+                                firstName: _firstNameController.text,
+                                lastName: _lastNameController.text,
+                                displayName: _displayNameController.text,
+                                gender: _selectedGender,
+                                dateOfBirth: _dateOfBirth,
+                              );
+                              await UserStorage.save(user);
+
+                              setState(() {
+                                
+                              });
+
+                              if (!mounted) return;
+
+                              final notifier = ref.read(
+                                appStateDataProvider.notifier,
+                              );
+
+                              notifier.setUser(user);
+                              notifier.setState(AppState.home);
+
+                              this.context.go('/');
+                            } else {
+                              setState(() {
+                                _currentStep++;
+                              });
+                            }
+                          }
+                        : null,
+                    style: ElevatedButton.styleFrom(
+                      fixedSize: const Size.fromHeight(50),
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      foregroundColor: Theme.of(context).colorScheme.secondary,
+                    ),
+                    child: Text(
+                      _currentStep != _maxStep ? "Continue" : "Finish",
+                      style: const TextStyle(fontSize: 18),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -293,7 +316,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
         Icon(Icons.celebration_rounded, size: 100),
         Text("All done!", style: TextStyle(fontSize: 40)),
         Text(
-          "Welcome to Attention, ${ref.read(appStateDataProvider).user?.profile.displayName}.",
+          "Welcome to Attention!",
           style: TextStyle(fontSize: 20),
         ),
       ],

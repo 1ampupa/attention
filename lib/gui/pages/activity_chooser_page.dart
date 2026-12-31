@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,25 +12,15 @@ class ActivityChooserPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text("Practise mode"),
+      ),
       body: SafeArea(
         minimum: EdgeInsets.all(30),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 20,
           children: [
-            Row(
-              spacing: 10,
-              children: [
-                ElevatedButton(
-                  onPressed: () {
-                    ref
-                        .read(appStateDataProvider.notifier)
-                        .setState(AppState.home);
-                  },
-                  child: Text("<"),
-                ),
-                Text("Practise mode"),
-              ],
-            ),
             Text("Choose an activity.", style: TextStyle(fontSize: 20)),
             ElevatedButton(
               onPressed: null,
@@ -58,11 +49,13 @@ class ActivityChooserPage extends ConsumerWidget {
             ElevatedButton(
               onPressed: () async {
                 final activity = ActivityStroopTest();
+
                 ref.read(appStateDataProvider.notifier).setSession([activity]);
                 ref
                     .read(appStateDataProvider.notifier)
                     .setState(AppState.inSession);
                 activity.prepare();
+                context.push('/practise/stroop');
               },
               style: ElevatedButton.styleFrom(
                 fixedSize: Size(500, 50),

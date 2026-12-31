@@ -1,23 +1,20 @@
+import 'package:attention/gui/pages/activity_chooser_page.dart';
+import 'package:attention/gui/pages/home_page.dart';
+import 'package:attention/gui/pages/in_session_page.dart';
+import 'package:attention/gui/pages/loading_page.dart';
+import 'package:attention/gui/pages/register_page.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:attention/core/app_state_data/app_state_data.dart';
-import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
-
-import 'package:attention/gui/pages/activity_chooser_page.dart';
-import 'package:attention/gui/pages/in_session_page.dart';
-import 'package:attention/gui/pages/home_page.dart';
-import 'package:attention/gui/pages/sign_in_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Set portrait mode
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp
-  ]);
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   runApp(ProviderScope(child: AttentionApp()));
 }
@@ -30,21 +27,80 @@ class AttentionApp extends ConsumerStatefulWidget {
 }
 
 class _AttentionAppState extends ConsumerState<AttentionApp> {
+  late final RouterRefreshNotifier _routerRefreshNotifier;
+  late final GoRouter _router;
+
   @override
   void initState() {
     super.initState();
 
-    Future.microtask(
-      () => ref.read(appStateDataProvider.notifier).initialize(),
-    );
+    _routerRefreshNotifier = RouterRefreshNotifier();
+
+    // Router
+    _router = GoRouter(
+        initialLocation: '/loading',
+        refreshListenable: _routerRefreshNotifier,
+
+        redirect: (context, state) {
+          final appStateData = ref.read(appStateDataProvider);
+
+
+          if (!appStateData.initialised) {
+            return '/loading';
+          }
+
+          if (appStateData.user == null) {
+            return '/register';
+          }
+
+          if (state.matchedLocation == '/loading' ||
+              state.matchedLocation == '/register') {
+            return '/';
+          }
+
+          return null;
+        },
+
+        routes: [
+          GoRoute(path: '/', builder: (context, state) => const HomePage()),
+
+          GoRoute(
+            path: '/loading',
+            builder: (context, state) => const LoadingPage(),
+          ),
+
+          GoRoute(
+            path: '/register',
+            builder: (context, state) => const RegisterPage(),
+          ),
+
+          GoRoute(
+            path: '/practise',
+            builder: (context, state) => const ActivityChooserPage(),
+          ),
+
+          GoRoute(
+            path: '/practise/stroop',
+            builder: (context, state) => const InSessionPage(),
+          ),
+        ],
+      );
+    
+    // AppStateData Listener
+    ref.listenManual(appStateDataProvider, ((previous, next) {
+      _routerRefreshNotifier.refresh();
+    }));
+
+    // Initialise user data
+    Future.microtask(() async {
+      if (!mounted) return;
+      await ref.read(appStateDataProvider.notifier).initialise();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final AppStateData appData = ref.watch(appStateDataProvider);
-    final AppState appState = appData.state;
-
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: "Attention",
 
@@ -73,24 +129,19 @@ class _AttentionAppState extends ConsumerState<AttentionApp> {
           preferBelow: false,
           waitDuration: Duration(milliseconds: 500),
         ),
+
+        appBarTheme: AppBarTheme(
+          backgroundColor: Color(0xFF1E1E1E),
+          toolbarHeight: 50,
+          child: Column(mainAxisSize: MainAxisSize.min),
+        )
       ),
 
-      home: switch (appState) {
-        AppState.loading => const Scaffold(
-          body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 10,
-              children: [CircularProgressIndicator(), Text("Please wait...")],
-            ),
-          ),
-        ),
-        AppState.home => HomePage(),
-        AppState.welcome => SignInPage(),
-        AppState.createUser => SignInPage(),
-        AppState.selectActivity => ActivityChooserPage(),
-        AppState.inSession => InSessionPage(),
-      },
+      routerConfig: _router,
     );
   }
+}
+
+class RouterRefreshNotifier extends ChangeNotifier {
+  void refresh() => notifyListeners();
 }
