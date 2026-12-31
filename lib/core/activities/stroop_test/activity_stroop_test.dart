@@ -35,6 +35,7 @@ class ActivityStroopTest extends Activity {
   // Stroop Test Variables
 
   VoidCallback? onTrialChanged;
+  VoidCallback? onSetCompleted;
 
   final Random random;
 
@@ -69,9 +70,23 @@ class ActivityStroopTest extends Activity {
   List<TrialStroopTest> trials = [];
 
   Completer<TrialResponse<Color>>? _inputCompleter;
+  Completer<void>? _nextSetCompleter;
 
   ActivityStroopTest({Random? random, ActivityStroopTest? result})
     : random = random ?? Random();
+
+  Future<void> _waitForNextSet() async {
+    _nextSetCompleter = Completer<void>();
+    await _nextSetCompleter!.future;
+  }
+
+  void continueToNextSet() {
+    if (_nextSetCompleter == null || _nextSetCompleter!.isCompleted) {
+      return;
+    }
+
+    _nextSetCompleter!.complete();
+  }
 
   // Gameplay
 
@@ -117,7 +132,6 @@ class ActivityStroopTest extends Activity {
     currentTrial = 0;
     currentTrialIndex = 0;
     for (int s = 0; s < setCount; s++) {
-      currentSet = s;
       await _runSet(s);
     }
     _completed = true;
@@ -126,8 +140,13 @@ class ActivityStroopTest extends Activity {
 
   Future<void> _runSet(int setIndex) async {
     for (int t = 0; t < trialPerSet; t++) {
-      currentTrial = t;
       await _runTrial(setIndex, t);
+    }
+
+    if (setIndex < setCount - 1) {
+      currentSet++;
+      onSetCompleted?.call();
+      await _waitForNextSet();
     }
   }
 
@@ -135,6 +154,7 @@ class ActivityStroopTest extends Activity {
     final index = setIndex * trialPerSet + trialIndex;
     final trial = trials[index];
 
+    currentTrial = trialIndex;
     currentTrialIndex = index;
     onTrialChanged?.call();
 
@@ -209,7 +229,8 @@ class ActivityStroopTest extends Activity {
     }
 
     rtStandardDeviation = sqrt(rtVariance / trials.length);
-    rtCoefficientOfVariation = (rtStandardDeviation / averageReactionTime) * 100;
+    rtCoefficientOfVariation =
+        (rtStandardDeviation / averageReactionTime) * 100;
 
     rtConsistency = rtCoefficientOfVariation;
 
