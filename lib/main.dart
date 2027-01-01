@@ -38,54 +38,58 @@ class _AttentionAppState extends ConsumerState<AttentionApp> {
 
     // Router
     _router = GoRouter(
-        initialLocation: '/loading',
-        refreshListenable: _routerRefreshNotifier,
+      initialLocation: '/loading',
+      refreshListenable: _routerRefreshNotifier,
 
-        redirect: (context, state) {
-          final appStateData = ref.read(appStateDataProvider);
+      redirect: (context, state) {
+        final appStateData = ref.read(appStateDataProvider);
 
+        if (!appStateData.initialised) {
+          return '/loading';
+        }
 
-          if (!appStateData.initialised) {
-            return '/loading';
-          }
+        if (appStateData.user == null) {
+          return '/register';
+        }
 
-          if (appStateData.user == null) {
-            return '/register';
-          }
+        if (state.matchedLocation == '/loading' ||
+            state.matchedLocation == '/register') {
+          return '/';
+        }
 
-          if (state.matchedLocation == '/loading' ||
-              state.matchedLocation == '/register') {
-            return '/';
-          }
+        return null;
+      },
 
-          return null;
-        },
+      routes: [
+        GoRoute(path: '/', builder: (context, state) => const HomePage()),
 
-        routes: [
-          GoRoute(path: '/', builder: (context, state) => const HomePage()),
+        GoRoute(
+          path: '/loading',
+          builder: (context, state) => const LoadingPage(),
+        ),
 
-          GoRoute(
-            path: '/loading',
-            builder: (context, state) => const LoadingPage(),
-          ),
+        GoRoute(
+          path: '/register',
+          builder: (context, state) => const RegisterPage(),
+        ),
 
-          GoRoute(
-            path: '/register',
-            builder: (context, state) => const RegisterPage(),
-          ),
+        GoRoute(
+          path: '/practise',
+          builder: (context, state) => const ActivityChooserPage(),
+        ),
 
-          GoRoute(
-            path: '/practise',
-            builder: (context, state) => const ActivityChooserPage(),
-          ),
+        GoRoute(
+          path: '/practise/cpt',
+          builder: (context, state) => const InSessionPage(),
+        ),
 
-          GoRoute(
-            path: '/practise/stroop',
-            builder: (context, state) => const InSessionPage(),
-          ),
-        ],
-      );
-    
+        GoRoute(
+          path: '/practise/stroop',
+          builder: (context, state) => const InSessionPage(),
+        ),
+      ],
+    );
+
     // AppStateData Listener
     ref.listenManual(appStateDataProvider, ((previous, next) {
       _routerRefreshNotifier.refresh();
@@ -104,7 +108,39 @@ class _AttentionAppState extends ConsumerState<AttentionApp> {
       debugShowCheckedModeBanner: false,
       title: "Attention",
 
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.system,
+      theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: const Color(0xFFF5F5F5),
+        fontFamily: 'IBM Plex Sans Thai',
+
+        colorScheme: const ColorScheme.light(
+          surface: Color(0xFFFFFFFF),
+          primary: Color(0xFF7555FF),
+          primaryContainer: Color(0xFFE5DEFF),
+          onPrimary: Color(0xFFFFFFFF),
+          secondary: Color(0xFF252033),
+          secondaryContainer: Color(0xFFEAE6F5),
+          onSecondary: Color(0xFFFFFFFF),
+          tertiary: Color(0xFFF0EEFA),
+          tertiaryContainer: Color(0xFFE5E1F0),
+          onTertiary: Color(0xFF252033),
+          onTertiaryContainer: Color(0xFF252033),
+        ),
+
+        tooltipTheme: const TooltipThemeData(
+          preferBelow: false,
+          waitDuration: Duration(milliseconds: 500),
+        ),
+
+        appBarTheme: AppBarTheme(
+          backgroundColor: const Color(0xFFF5F5F5),
+          toolbarHeight: 50,
+          child: Column(mainAxisSize: MainAxisSize.min),
+        ),
+      ),
+
       darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
@@ -134,7 +170,7 @@ class _AttentionAppState extends ConsumerState<AttentionApp> {
           backgroundColor: Color(0xFF1E1E1E),
           toolbarHeight: 50,
           child: Column(mainAxisSize: MainAxisSize.min),
-        )
+        ),
       ),
 
       routerConfig: _router,

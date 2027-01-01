@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
+import 'package:attention/core/activities/cpt/activity_cpt.dart';
 
+import 'package:attention/gui/pages/activities/cpt/activity_cpt_page.dart';
 import 'package:attention/gui/pages/activities/stroop_test/activity_stroop_test_page.dart';
 
 class InSessionPage extends ConsumerWidget {
@@ -30,6 +32,7 @@ class InSessionPage extends ConsumerWidget {
 
                 return switch (activity) {
                   ActivityStroopTest _ => ActivityStroopTestPage(),
+                  ActivityCpt _ => ActivityCptPage(),
                   _ => Expanded(child: fallbackPage("Unknown activity")),
                 };
               },

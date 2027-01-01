@@ -52,7 +52,6 @@ class _ActivityStroopTestResultPageState
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text("Stroop Test", style: TextStyle(fontSize: 20)),
                 Text(
                   "Page $page of $resultMaxPage",
                   style: TextStyle(fontSize: 16),
@@ -247,14 +246,7 @@ class _ActivityStroopTestResultPageState
               context: context,
               builder: (_) {
                 return AlertDialog(
-                  title: Row(
-                    spacing: 10,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text("Stroop Test", style: TextStyle(fontSize: 20)),
-                      Text("Score Calculation", style: TextStyle(fontSize: 16)),
-                    ],
-                  ),
+                  title: Text("Stroop Test", style: TextStyle(fontSize: 20)),
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,

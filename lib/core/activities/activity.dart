@@ -3,11 +3,21 @@ import 'dart:ui';
 
 import 'package:attention/core/activities/activity_result.dart';
 import 'package:attention/core/activities/trial.dart';
+import 'package:attention/core/activities/trial_response.dart';
 
 enum ActivityState { tutorial, prepare, countdown, ingame, completed }
 
 abstract class Activity {
   
+  Activity({
+    required this.id,
+    required this.name,
+    required this.setCount,
+    required this.trialPerSet,
+    this.durationPerTrial,
+    this.result,
+  });
+
   // Property
 
   final ActivityResult? result;
@@ -21,6 +31,7 @@ abstract class Activity {
   VoidCallback? onSetCompleted;
 
   Completer<void>? nextSetCompleter;
+  Completer<TrialResponse<Color>>? inputCompleter;
 
   int currentSet = 0;
   int currentTrial = 0;
@@ -31,19 +42,29 @@ abstract class Activity {
 
   // Methods
 
+  Future<void> waitForNextSet() async {
+    nextSetCompleter = Completer<void>();
+    await nextSetCompleter!.future;
+  }
+
+  void continueToNextSet() {
+    if (nextSetCompleter == null || nextSetCompleter!.isCompleted) {
+      return;
+    }
+    nextSetCompleter!.complete();
+  }
+
   void prepare();
 
   Future<ActivityResult> start();
 
   ActivityResult evaluate(List<Trial> trials);
 
-  Activity({
-    required this.id,
-    required this.name,
-    required this.setCount,
-    required this.trialPerSet,
-    this.durationPerTrial,
-    this.result,
-  });
-  
+  Future<TrialResponse<Color>> getUserInput() async {
+    // Await UI response
+    inputCompleter = Completer<TrialResponse<Color>>();
+
+    return inputCompleter!.future;
+  }
+
 }

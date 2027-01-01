@@ -48,26 +48,20 @@ class ActivityStroopTest extends Activity {
   List<List<Color>> colorSets = [];
   List<TrialStroopTest> trials = [];
 
-  Completer<TrialResponse<Color>>? _inputCompleter;
-
-  Future<void> _waitForNextSet() async {
-    nextSetCompleter = Completer<void>();
-    await nextSetCompleter!.future;
-  }
-
-  void continueToNextSet() {
-    if (nextSetCompleter == null || nextSetCompleter!.isCompleted) {
-      return;
-    }
-    nextSetCompleter!.complete();
-  }
-
   // Stroop Test score calculation standards
   static const double accuracyWeighting = 0.50;
   static const double averageRtWeighting = 0.25;
   static const double adjustedRtCvWeighting = 0.25;
 
   // Gameplay
+
+  TrialStroopTest generateTutorialExample() {
+    List<Color> colorsSet = _generateColorsSet(4);
+    return TrialStroopTest(
+      wordColor: colorsSet[random.nextInt(colorSets.length)],
+      displayColor: colorsSet[random.nextInt(colorSets.length)],
+    );
+  }
 
   @override
   void prepare() {
@@ -77,14 +71,6 @@ class ActivityStroopTest extends Activity {
       colorSets.add(_generateColorsSet(colorCount));
     }
     _generateTrials();
-  }
-
-  TrialStroopTest generateTutorialExample() {
-    List<Color> colorsSet = _generateColorsSet(4);
-    return TrialStroopTest(
-      wordColor: colorsSet[random.nextInt(colorSets.length)],
-      displayColor: colorsSet[random.nextInt(colorSets.length)],
-    );
   }
 
   void _generateTrials() {
@@ -125,7 +111,7 @@ class ActivityStroopTest extends Activity {
     if (setIndex < setCount - 1) {
       currentSet++;
       onSetCompleted?.call();
-      await _waitForNextSet();
+      await waitForNextSet();
     }
   }
 
@@ -138,25 +124,18 @@ class ActivityStroopTest extends Activity {
     onTrialChanged?.call();
 
     // Get user input
-    TrialResponse<Color> response = await _getUserInput();
+    TrialResponse<Color> response = await getUserInput();
 
     final TrialStroopTest completedTrial = trial.addResponse(response);
     trials[index] = completedTrial;
   }
 
-  Future<TrialResponse<Color>> _getUserInput() async {
-    // Await UI response
-    _inputCompleter = Completer<TrialResponse<Color>>();
-
-    return _inputCompleter!.future;
-  }
-
   void submitAnswer(Color answer, Duration reactionTime) {
-    if (_inputCompleter == null || _inputCompleter!.isCompleted) {
+    if (inputCompleter == null || inputCompleter!.isCompleted) {
       return;
     }
 
-    _inputCompleter!.complete(
+    inputCompleter!.complete(
       TrialResponse<Color>(
         answer: answer,
         reactionTime: reactionTime,

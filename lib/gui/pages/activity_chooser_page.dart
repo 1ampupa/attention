@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
+import 'package:attention/core/activities/cpt/activity_cpt.dart';
 import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
 
@@ -12,9 +13,7 @@ class ActivityChooserPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Practise mode"),
-      ),
+      appBar: AppBar(title: Text("Practise mode")),
       body: SafeArea(
         minimum: EdgeInsets.all(30),
         child: Column(
@@ -35,7 +34,16 @@ class ActivityChooserPage extends ConsumerWidget {
               ),
             ),
             ElevatedButton(
-              onPressed: null,
+              onPressed: () async {
+                final activity = ActivityCpt();
+
+                ref.read(appStateDataProvider.notifier).setSession([activity]);
+                ref
+                    .read(appStateDataProvider.notifier)
+                    .setState(AppState.inSession);
+                activity.prepare();
+                context.push('/practise/cpt');
+              },
               style: ElevatedButton.styleFrom(
                 fixedSize: Size(500, 50),
                 backgroundColor: Theme.of(context).colorScheme.primary,

@@ -46,7 +46,6 @@ class _ActivityStroopTestTutorialPageState
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text("Stroop Test", style: TextStyle(fontSize: 20)),
                 Text(
                   "Page $page of $tutorialMaxPage",
                   style: TextStyle(fontSize: 16),
