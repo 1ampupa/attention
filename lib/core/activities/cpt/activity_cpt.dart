@@ -56,7 +56,7 @@ class ActivityCpt extends Activity {
           .where((icon) => icon != targetIcon)
           .toList();
       List<TrialCpt> tempTrials = [];
-      int correctAnswerCount = 5 + random.nextInt(trialPerSet - 4); // at least 5
+      int correctAnswerCount = max(random.nextInt(trialPerSet), 5);
       int incorrectAnswerCount = trialPerSet - correctAnswerCount;
       for (int j = 0; j < correctAnswerCount; j++) {
         Icon icon = Icon(
