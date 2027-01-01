@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:attention/core/activities/activity.dart';
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
 import 'package:attention/core/activities/stroop_test/trial_stroop_test.dart';
 
@@ -14,10 +15,12 @@ class ActivityStroopTestTutorialPage extends StatefulWidget {
   });
 
   @override
-  State<ActivityStroopTestTutorialPage> createState() => _ActivityStroopTestTutorialPageState();
+  State<ActivityStroopTestTutorialPage> createState() =>
+      _ActivityStroopTestTutorialPageState();
 }
 
-class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutorialPage> {
+class _ActivityStroopTestTutorialPageState
+    extends State<ActivityStroopTestTutorialPage> {
   final tutorialMaxPage = 3;
 
   int currentTutorialPage = 1;
@@ -38,7 +41,7 @@ class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutor
           children: [
             Text(
               "TUTORIAL",
-              style: TextStyle(fontFamily: "Anton", fontSize: 40),
+              style: TextStyle(fontFamily: "Anton", fontSize: 50),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -76,7 +79,7 @@ class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutor
                       }
                     : () {
                         setState(() {
-                          activity.state = ActivityStateStroopTest.prepare;
+                          activity.currentState = ActivityState.prepare;
                           currentTutorialPage = 1;
                         });
                         widget.onComplete();
@@ -100,7 +103,7 @@ class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutor
                     if (page != tutorialMaxPage) {
                       currentTutorialPage++;
                     } else {
-                      activity.state = ActivityStateStroopTest.prepare;
+                      activity.currentState = ActivityState.prepare;
                       currentTutorialPage = 1;
                       widget.onComplete();
                     }
@@ -136,6 +139,10 @@ class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutor
           "In this test, you have distinguish the colour you read and actually see on the screen.",
           style: TextStyle(fontSize: 16),
         ),
+        Text(
+          "To score a point, choose the colour you see not from the text, see next page for examples.",
+          style: TextStyle(fontSize: 16),
+        ),
       ],
     );
   }
@@ -146,7 +153,8 @@ class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutor
       crossAxisAlignment: CrossAxisAlignment.center,
       spacing: 20,
       children: [
-        Text("For example", style: TextStyle(fontSize: 20)),
+        Text("Example Trial", style: TextStyle(fontSize: 20)),
+        SizedBox(height: 25),
         Container(
           constraints: BoxConstraints.tight(Size(300, 150)),
           child: Center(
@@ -160,9 +168,28 @@ class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutor
             ),
           ),
         ),
-        Text(
-          "For this example, you have to answer\n${activity.colorsName[exampleTrial.displayColor]} in order to get a point.",
-          style: TextStyle(fontSize: 20),
+        SizedBox(height: 25),
+        Column(
+          spacing: 10,
+          children: [
+            Text(
+              "For this example, you have to answer",
+              style: TextStyle(fontSize: 20),
+            ),
+            ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(300, 50),
+                backgroundColor: Theme.of(context).colorScheme.secondary,
+                foregroundColor: Theme.of(context).colorScheme.tertiary,
+              ),
+              child: Text(
+                "${activity.colorsName[exampleTrial.displayColor]}",
+                style: TextStyle(fontSize: 24),
+              ),
+            ),
+            Text("in order to get a point.", style: TextStyle(fontSize: 20)),
+          ],
         ),
         ElevatedButton(
           onPressed: () {
@@ -171,7 +198,7 @@ class _ActivityStroopTestTutorialPageState extends State<ActivityStroopTestTutor
             });
           },
           style: ElevatedButton.styleFrom(
-            fixedSize: Size(300, 50),
+            fixedSize: Size(200, 50),
             backgroundColor: Theme.of(context).colorScheme.secondary,
             foregroundColor: Theme.of(context).colorScheme.tertiary,
           ),

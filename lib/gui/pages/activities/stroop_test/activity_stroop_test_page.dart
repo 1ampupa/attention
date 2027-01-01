@@ -1,3 +1,4 @@
+import 'package:attention/core/activities/activity.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,7 +40,7 @@ class _ActivityStroopTestPageState
       activity.onSetCompleted = () {
         if (!mounted) return;
         setState(() {
-          activity.state = ActivityStateStroopTest.prepare;
+          activity.currentState = ActivityState.prepare;
         });
       };
     });
@@ -51,31 +52,31 @@ class _ActivityStroopTestPageState
         ref.read(appStateDataProvider).session?.currentActivity
             as ActivityStroopTest;
 
-    if (activity.state == ActivityStateStroopTest.tutorial) {
+    if (activity.currentState == ActivityState.tutorial) {
       return Expanded(
         child: ActivityStroopTestTutorialPage(
           activity: activity,
           onComplete: () => setState(() {}),
         ),
       );
-    } else if (activity.state == ActivityStateStroopTest.prepare) {
+    } else if (activity.currentState == ActivityState.prepare) {
       return Expanded(
         child: ActivityStroopTestPreparePage(
           activity: activity,
           onTutorial: () => setState(() {
-            activity.state = ActivityStateStroopTest.tutorial;
+            activity.currentState = ActivityState.tutorial;
           }),
           onStart: () => setState(() {
-            activity.state = ActivityStateStroopTest.countdown;
+            activity.currentState = ActivityState.countdown;
           }),
         ),
       );
-    } else if (activity.state == ActivityStateStroopTest.countdown) {
+    } else if (activity.currentState == ActivityState.countdown) {
       return Expanded(
         child: CountdownPage(
           onComplete: () async {
             setState(() {
-              activity.state = ActivityStateStroopTest.ingame;
+              activity.currentState = ActivityState.ingame;
             });
 
             if (activity.currentTrial == 0) {
@@ -87,12 +88,12 @@ class _ActivityStroopTestPageState
             if (!mounted) return;
 
             setState(() {
-              activity.state = ActivityStateStroopTest.completed;
+              activity.currentState = ActivityState.completed;
             });
           },
         ),
       );
-    } else if (activity.isCompleted) {
+    } else if (activity.completed) {
       return Expanded(child: ActivityStroopTestResultPage());
     } else {
       return Expanded(child: ActivityStroopTestGamePage(activity: activity));

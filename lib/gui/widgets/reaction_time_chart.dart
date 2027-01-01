@@ -18,13 +18,17 @@ class ReactionTimeChart extends StatelessWidget {
         .map((entry) => FlSpot(entry.key + 1, entry.value.toDouble()))
         .toList();
 
+    final average =
+        reactionTimes.reduce((a, b) => a + b) / reactionTimes.length;
+
     return Column(
       children: [
         SizedBox(height: 20),
         SizedBox(
-          height: 250,
+          height: 300,
           child: LineChart(
             LineChartData(
+              minY: 0,
               lineBarsData: [
                 LineChartBarData(
                   spots: spots,
@@ -79,6 +83,25 @@ class ReactionTimeChart extends StatelessWidget {
                 bottomTitles: const AxisTitles(
                   sideTitles: SideTitles(showTitles: true, interval: 5),
                 ),
+              ),
+              extraLinesData: ExtraLinesData(
+                horizontalLines: [
+                  HorizontalLine(
+                    y: average,
+                    color: Colors.deepOrange,
+                    strokeWidth: 1.5,
+                    dashArray: [8, 4],
+                    label: HorizontalLineLabel(
+                      show: true,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontStyle: FontStyle.italic,
+                      ),
+                      alignment: Alignment.bottomCenter,
+                      labelResolver: (_) => "Average ${average.toStringAsFixed(2)} ms"
+                    )
+                  ),
+                ],
               ),
             ),
           ),

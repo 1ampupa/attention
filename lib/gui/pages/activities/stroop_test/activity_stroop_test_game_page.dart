@@ -69,7 +69,7 @@ class _ActivityStroopTestGamePageState
                   ),
                   child: Text(
                     "${widget.activity.colorsName[color]}",
-                    style: TextStyle(fontSize: 20),
+                    style: TextStyle(fontSize: 24),
                   ),
                 ),
             ],

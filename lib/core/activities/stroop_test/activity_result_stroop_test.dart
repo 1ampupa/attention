@@ -10,6 +10,7 @@ class ActivityResultStroopTest extends ActivityResult {
     required super.accuracy,
     required super.averageReactionTime,
     required super.rtConsistency,
+    required super.adjustedRtCv,
   });
 
 }

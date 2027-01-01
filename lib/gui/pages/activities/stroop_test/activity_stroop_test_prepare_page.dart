@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
 
 class ActivityStroopTestPreparePage extends StatelessWidget {
-
   final ActivityStroopTest activity;
   final VoidCallback onTutorial;
   final VoidCallback onStart;
@@ -29,31 +28,66 @@ class ActivityStroopTestPreparePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 5,
               children: [
-                Text(
-                  "Prepare for the next set",
-                  style: TextStyle(fontSize: 16),
-                ),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   spacing: 15,
                   children: [
                     Text(
-                      "SET ${(activity.currentSet + 1).toString()}/${(activity.setCount).toString()}",
-                      style: TextStyle(fontSize: 30),
+                      "GET READY",
+                      style: TextStyle(fontFamily: "Anton", fontSize: 50),
                     ),
-                    Text(
-                      "${(activity.trialPerSet).toString()} trials",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontStyle: FontStyle.italic,
-                      ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          "SET ${(activity.currentSet + 1).toString()}/${(activity.setCount).toString()}",
+                          style: TextStyle(fontSize: 20),
+                        ),
+                        Text(
+                          "${(activity.trialPerSet).toString()} trials",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ],
             ),
-            Text(
-              "Remember these set of buttons.\nThis ensure more accurate result of the test.",
-              style: TextStyle(fontSize: 16),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 5,
+              children: [
+                Text(
+                  "Instruction",
+                  style: TextStyle(fontSize: 24),
+                ),
+                Divider(thickness: 0.25, height: 1,),
+                Text(
+                  "Choose the correct colour from what see you see not from the text. See tutorial for more information.",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 5,
+              children: [
+                Text(
+                  "Tips",
+                  style: TextStyle(fontSize: 24),
+                ),
+                Divider(thickness: 0.25, height: 1,),
+                Text(
+                  "Remember these set of buttons. This ensure more accurate result of the test.",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ],
             ),
           ],
         ),
@@ -72,7 +106,7 @@ class ActivityStroopTestPreparePage extends StatelessWidget {
                   ),
                   child: Text(
                     "${activity.colorsName[color]}",
-                    style: TextStyle(fontSize: 20),
+                    style: TextStyle(fontSize: 24),
                   ),
                 ),
             ],
@@ -100,7 +134,10 @@ class ActivityStroopTestPreparePage extends StatelessWidget {
                   backgroundColor: Theme.of(context).colorScheme.primary,
                   foregroundColor: Theme.of(context).colorScheme.secondary,
                 ),
-                child: Text(activity.currentSet == 0 ? "Start" : "Continue", style: const TextStyle(fontSize: 18)),
+                child: Text(
+                  activity.currentSet == 0 ? "Start" : "Continue",
+                  style: const TextStyle(fontSize: 18),
+                ),
               ),
             ),
           ],
