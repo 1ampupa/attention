@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
@@ -62,11 +63,8 @@ class ActivityStroopTestPreparePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 5,
               children: [
-                Text(
-                  "Instruction",
-                  style: TextStyle(fontSize: 24),
-                ),
-                Divider(thickness: 0.25, height: 1,),
+                Text("Instruction", style: TextStyle(fontSize: 24)),
+                Divider(thickness: 0.25, height: 1),
                 Text(
                   "Choose the correct colour from what see you see not from the text. See tutorial for more information.",
                   style: TextStyle(fontSize: 16),
@@ -78,11 +76,8 @@ class ActivityStroopTestPreparePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 5,
               children: [
-                Text(
-                  "Tips",
-                  style: TextStyle(fontSize: 24),
-                ),
-                Divider(thickness: 0.25, height: 1,),
+                Text("Tips", style: TextStyle(fontSize: 24)),
+                Divider(thickness: 0.25, height: 1),
                 Text(
                   "Remember these set of buttons. This ensure more accurate result of the test.",
                   style: TextStyle(fontSize: 16),
@@ -97,13 +92,10 @@ class ActivityStroopTestPreparePage extends StatelessWidget {
             spacing: 10,
             children: [
               for (Color color in activity.colorSets[activity.currentSet])
-                ElevatedButton(
+                AttentionButton(
+                  type: ButtonType.secondary,
                   onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: Size(300, 50),
-                    backgroundColor: Theme.of(context).colorScheme.secondary,
-                    foregroundColor: Theme.of(context).colorScheme.tertiary,
-                  ),
+                  size: Size(300, 50),
                   child: Text(
                     "${activity.colorsName[color]}",
                     style: TextStyle(fontSize: 24),
@@ -115,29 +107,19 @@ class ActivityStroopTestPreparePage extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: OutlinedButton(
+              child: AttentionButton(
+                type: ButtonType.secondary,
                 onPressed: onTutorial,
-                style: OutlinedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                ),
-                child: Text("Tutorial", style: TextStyle(fontSize: 18)),
+                child: Text("Tutorial"),
               ),
             ),
 
             const SizedBox(width: 12),
 
             Expanded(
-              child: ElevatedButton(
+              child: AttentionButton(
                 onPressed: onStart,
-                style: ElevatedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  foregroundColor: Theme.of(context).colorScheme.secondary,
-                ),
-                child: Text(
-                  activity.currentSet == 0 ? "Start" : "Continue",
-                  style: const TextStyle(fontSize: 18),
-                ),
+                child: Text(activity.currentSet == 0 ? "Start" : "Continue"),
               ),
             ),
           ],

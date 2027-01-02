@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:attention/core/activities/cpt/activity_cpt.dart';
@@ -78,11 +79,9 @@ class ActivityCptPreparePage extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: OutlinedButton(
+              child: AttentionButton(
+                type: ButtonType.secondary,
                 onPressed: onTutorial,
-                style: OutlinedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                ),
                 child: Text("Tutorial", style: TextStyle(fontSize: 18)),
               ),
             ),
@@ -90,13 +89,8 @@ class ActivityCptPreparePage extends StatelessWidget {
             const SizedBox(width: 12),
 
             Expanded(
-              child: ElevatedButton(
+              child: AttentionButton(
                 onPressed: onStart,
-                style: ElevatedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  foregroundColor: Theme.of(context).colorScheme.secondary,
-                ),
                 child: Text(
                   activity.currentSet == 0 ? "Start" : "Continue",
                   style: const TextStyle(fontSize: 18),

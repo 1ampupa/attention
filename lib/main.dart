@@ -1,3 +1,4 @@
+import 'package:attention/core/audio/sound_service.dart';
 import 'package:attention/gui/pages/activity_chooser_page.dart';
 import 'package:attention/gui/pages/home_page.dart';
 import 'package:attention/gui/pages/in_session_page.dart';
@@ -15,6 +16,9 @@ Future<void> main() async {
 
   // Set portrait mode
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  // Sound system
+  await SoundService.initialise();
 
   runApp(ProviderScope(child: AttentionApp()));
 }
@@ -127,6 +131,8 @@ class _AttentionAppState extends ConsumerState<AttentionApp> {
           tertiaryContainer: Color(0xFFE5E1F0),
           onTertiary: Color(0xFF252033),
           onTertiaryContainer: Color(0xFF252033),
+          error: Color(0xFFFF3C3C),
+          onError: Color(0xFFFFFFFF)
         ),
 
         tooltipTheme: const TooltipThemeData(
@@ -159,6 +165,8 @@ class _AttentionAppState extends ConsumerState<AttentionApp> {
           tertiaryContainer: Color(0xFF202020),
           onTertiary: Color(0xFFDBE7FF),
           onTertiaryContainer: Color(0xFFDBE7FF),
+          error: Color(0xFFFF3C3C),
+          onError: Color(0xFFFFFFFF)
         ),
 
         tooltipTheme: const TooltipThemeData(

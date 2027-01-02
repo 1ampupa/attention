@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -114,7 +115,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
+                  child: AttentionButton(
+                    type: ButtonType.secondary,
                     onPressed: _currentStep > 1
                         ? () {
                             setState(() {
@@ -122,9 +124,6 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                             });
                           }
                         : null,
-                    style: OutlinedButton.styleFrom(
-                      fixedSize: const Size.fromHeight(50),
-                    ),
                     child: const Text("Back", style: TextStyle(fontSize: 18)),
                   ),
                 ),
@@ -132,7 +131,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 const SizedBox(width: 12),
 
                 Expanded(
-                  child: ElevatedButton(
+                  child: AttentionButton(
                     onPressed: _continueButtonEnabled
                         ? () async {
                             if (_currentStep == _maxStep) {
@@ -166,11 +165,6 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                             }
                           }
                         : null,
-                    style: ElevatedButton.styleFrom(
-                      fixedSize: const Size.fromHeight(50),
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      foregroundColor: Theme.of(context).colorScheme.secondary,
-                    ),
                     child: Text(
                       _currentStep != _maxStep ? "Continue" : "Finish",
                       style: const TextStyle(fontSize: 18),

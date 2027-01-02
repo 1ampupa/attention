@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,22 +19,16 @@ class ActivityChooserPage extends ConsumerWidget {
         minimum: EdgeInsets.all(30),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 20,
+          spacing: 15,
           children: [
-            Text("Choose an activity.", style: TextStyle(fontSize: 20)),
-            ElevatedButton(
+            Text("Choose an activity.", style: TextStyle(fontSize: 24)),
+            AttentionButton(
               onPressed: null,
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(500, 50),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                foregroundColor: Theme.of(context).colorScheme.secondary,
-              ),
-              child: Text(
-                "Target Detection Test",
-                style: TextStyle(fontSize: 20),
-              ),
+              size: Size(500, 50),
+              textSize: 22,
+              child: Text("Target Detection Test"),
             ),
-            ElevatedButton(
+            AttentionButton(
               onPressed: () async {
                 final activity = ActivityCpt();
 
@@ -44,17 +39,11 @@ class ActivityChooserPage extends ConsumerWidget {
                 activity.prepare();
                 context.push('/practise/cpt');
               },
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(500, 50),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                foregroundColor: Theme.of(context).colorScheme.secondary,
-              ),
-              child: Text(
-                "Continuous Performance Test",
-                style: TextStyle(fontSize: 20),
-              ),
+              size: Size(500, 50),
+              textSize: 22,
+              child: Text("Continuous Performance Test"),
             ),
-            ElevatedButton(
+            AttentionButton(
               onPressed: () async {
                 final activity = ActivityStroopTest();
 
@@ -65,33 +54,21 @@ class ActivityChooserPage extends ConsumerWidget {
                 activity.prepare();
                 context.push('/practise/stroop');
               },
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(500, 50),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                foregroundColor: Theme.of(context).colorScheme.secondary,
-              ),
-              child: Text("Stroop Test", style: TextStyle(fontSize: 20)),
+              size: Size(500, 50),
+              textSize: 22,
+              child: Text("Stroop Test"),
             ),
-            ElevatedButton(
+            AttentionButton(
               onPressed: null,
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(500, 50),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                foregroundColor: Theme.of(context).colorScheme.secondary,
-              ),
-              child: Text(
-                "Task switching Test",
-                style: TextStyle(fontSize: 20),
-              ),
+              size: Size(500, 50),
+              textSize: 22,
+              child: Text("Task switching Test"),
             ),
-            ElevatedButton(
+            AttentionButton(
               onPressed: null,
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(500, 50),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                foregroundColor: Theme.of(context).colorScheme.secondary,
-              ),
-              child: Text("Dual-task Test", style: TextStyle(fontSize: 20)),
+              size: Size(500, 50),
+              textSize: 22,
+              child: Text("Dual-task Test"),
             ),
           ],
         ),

@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,7 +74,8 @@ class _ActivityStroopTestResultPageState
         Row(
           children: [
             Expanded(
-              child: OutlinedButton(
+              child: AttentionButton(
+                type: ButtonType.secondary,
                 onPressed: currentResultPage > 1
                     ? () {
                         setState(() {
@@ -81,9 +83,6 @@ class _ActivityStroopTestResultPageState
                         });
                       }
                     : null,
-                style: OutlinedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                ),
                 child: Text("Back", style: TextStyle(fontSize: 18)),
               ),
             ),
@@ -91,7 +90,7 @@ class _ActivityStroopTestResultPageState
             const SizedBox(width: 12),
 
             Expanded(
-              child: ElevatedButton(
+              child: AttentionButton(
                 onPressed: () {
                   setState(() {
                     if (page != resultMaxPage) {
@@ -106,11 +105,6 @@ class _ActivityStroopTestResultPageState
                     }
                   });
                 },
-                style: ElevatedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  foregroundColor: Theme.of(context).colorScheme.secondary,
-                ),
                 child: Text(
                   page != resultMaxPage ? "Next" : "Done",
                   style: const TextStyle(fontSize: 18),

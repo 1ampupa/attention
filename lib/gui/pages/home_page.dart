@@ -1,7 +1,9 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:attention/core/audio/sound_service.dart';
 import 'package:attention/core/enums/app_state.dart';
 import 'package:attention/core/providers/app_state_data_provider.dart';
 
@@ -39,8 +41,29 @@ class HomePage extends ConsumerWidget {
                   children: [
                     PopupMenuButton(
                       onSelected: (value) async {
-                        if (value == "reset") {
-                          ref.read(appStateDataProvider.notifier).resetUser();
+                        if (value == "profile") {
+                          showDialog(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              content: Text(
+                                "You are ${ref.read(appStateDataProvider).user?.profile.displayName}",
+                              ),
+                              actions: [
+                                AttentionButton(
+                                  type: ButtonType.destructive,
+                                  textSize: 15,
+                                  size: Size(125, 35),
+                                  onPressed: () => ref
+                                      .read(appStateDataProvider.notifier)
+                                      .resetUser(),
+                                  child: Text("Reset user",),
+                                ),
+                              ],
+                            ),
+                          );
+                        } else if (value == "settings") {
+                        } else if (value == "about") {
+                          showAboutDialog(context: context);
                         }
                       },
                       icon: const Icon(Icons.person),
@@ -50,15 +73,16 @@ class HomePage extends ConsumerWidget {
                       ),
                       itemBuilder: (BuildContext context) => [
                         const PopupMenuItem(
-                          value: "view",
-                          child: Text("View profile"),
+                          value: "profile",
+                          child: Text("Profile"),
                         ),
                         const PopupMenuItem(
-                          value: "reset",
-                          child: Text(
-                            "Reset user",
-                            style: TextStyle(color: Colors.redAccent),
-                          ),
+                          value: "settings",
+                          child: Text("Settings"),
+                        ),
+                        const PopupMenuItem(
+                          value: "about",
+                          child: Text("About"),
                         ),
                       ],
                     ),
@@ -103,27 +127,24 @@ class HomePage extends ConsumerWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 10,
+                spacing: 5,
                 children: [
                   Expanded(
-                    child: ElevatedButton(
+                    child: AttentionButton(
                       onPressed: null,
-                      style: ElevatedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(20),
-                        ),
-                        textStyle: TextStyle(fontSize: 65, fontFamily: "Anton"),
-                      ),
+                      borderSize: 15,                     
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("ASSESS"),
+                          Text(
+                            "ASSESS",
+                            style: TextStyle(fontFamily: "Anton", fontSize: 65),
+                          ),
                           Text(
                             "Evaluate your AS (Attention Score) using certain designed activities.\nEstimated time: 10 - 15 minutes",
                             style: TextStyle(
                               fontFamily: "IBM Plex Sans Thai",
-                              fontSize: 16,
-                              color: Theme.of(context).colorScheme.secondary,
+                              fontSize: 16,                           
                             ),
                           ),
                         ],
@@ -131,29 +152,27 @@ class HomePage extends ConsumerWidget {
                     ),
                   ),
                   Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
+                    child: AttentionButton(
+                      onPressed: () async {
                         ref
                             .read(appStateDataProvider.notifier)
                             .setState(AppState.selectActivity);
                         context.push('/practise');
+                        await SoundService.playSoundEffect(Sound.uiClick);
                       },
-                      style: ElevatedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(20),
-                        ),
-                        textStyle: TextStyle(fontSize: 65, fontFamily: "Anton"),
-                      ),
+                      borderSize: 15,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("PRACTISE"),
+                          Text(
+                            "PRACTISE",
+                            style: TextStyle(fontFamily: "Anton", fontSize: 65),
+                          ),
                           Text(
                             "Train an individual attention skill at anytime from anywhere without affecting your AS (Attention Score).\nEstimated time: 3 - 5 minutes",
                             style: TextStyle(
                               fontFamily: "IBM Plex Sans Thai",
-                              fontSize: 16,
-                              color: Theme.of(context).colorScheme.secondary,
+                              fontSize: 16,                             
                             ),
                           ),
                         ],

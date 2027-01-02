@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:attention/core/activities/cpt/activity_cpt.dart';
@@ -66,14 +67,13 @@ class _ActivityCptGamePageState extends State<ActivityCptGamePage> {
             ),
           ],
         ),
-        ElevatedButton(
+        AttentionButton(
+          type: ButtonType.secondary,
+          size: Size(400, 400),
+          iconSize: 300,
           onPressed: () {
             widget.activity.submitAnswer(stopwatch.elapsed);
           },
-          style: ElevatedButton.styleFrom(
-            fixedSize: Size(400, 400),
-            iconSize: 300,
-          ),
           child: widget.activity.trials[widget.activity.currentTrialIndex].icon,
         ),
         Column(),

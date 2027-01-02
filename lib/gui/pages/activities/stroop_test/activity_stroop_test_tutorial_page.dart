@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:attention/core/activities/activity.dart';
@@ -69,7 +70,8 @@ class _ActivityStroopTestTutorialPageState
         Row(
           children: [
             Expanded(
-              child: OutlinedButton(
+              child: AttentionButton(
+                type: ButtonType.secondary,
                 onPressed: currentTutorialPage > 1
                     ? () {
                         setState(() {
@@ -83,20 +85,14 @@ class _ActivityStroopTestTutorialPageState
                         });
                         widget.onComplete();
                       },
-                style: OutlinedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                ),
-                child: Text(
-                  currentTutorialPage > 1 ? "Back" : "Skip",
-                  style: TextStyle(fontSize: 18),
-                ),
+                child: Text(currentTutorialPage > 1 ? "Back" : "Skip"),
               ),
             ),
 
             const SizedBox(width: 12),
 
             Expanded(
-              child: ElevatedButton(
+              child: AttentionButton(
                 onPressed: () {
                   setState(() {
                     if (page != tutorialMaxPage) {
@@ -108,15 +104,7 @@ class _ActivityStroopTestTutorialPageState
                     }
                   });
                 },
-                style: ElevatedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  foregroundColor: Theme.of(context).colorScheme.secondary,
-                ),
-                child: Text(
-                  page != tutorialMaxPage ? "Next" : "Continue",
-                  style: const TextStyle(fontSize: 18),
-                ),
+                child: Text(page != tutorialMaxPage ? "Next" : "Continue"),
               ),
             ),
           ],

@@ -1,3 +1,4 @@
+import 'package:attention/gui/widgets/attention_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:attention/core/activities/stroop_test/activity_stroop_test.dart';
@@ -58,15 +59,12 @@ class _ActivityStroopTestGamePageState
             spacing: 10,
             children: [
               for (Color color in widget.activity.colorSets[widget.activity.currentSet])
-                ElevatedButton(
+                AttentionButton(
+                  type: ButtonType.secondary,
                   onPressed: () {
                     widget.activity.submitAnswer(color, stopwatch.elapsed);
                   },
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: Size(300, 50),
-                    backgroundColor: Theme.of(context).colorScheme.secondary,
-                    foregroundColor: Theme.of(context).colorScheme.tertiary,
-                  ),
+                  size: Size(300, 50),
                   child: Text(
                     "${widget.activity.colorsName[color]}",
                     style: TextStyle(fontSize: 24),
